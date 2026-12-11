@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="顳顎關節障礙（TMD）民眾衛教網：提供認識TMD、30秒自我檢測、黃金6×6居家舒緩運動計時器、日常保健、保守與進階治療介紹，以及線上衛教護理師諮詢。" />
+  <title>顳顎關節障礙（TMD）民眾衛教網｜天主教輔仁大學附設醫院</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 頂部導覽列 -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="回到頁首">
+        <span class="brand-badge">TMD 衛教</span>
+        <div class="brand-text">
+          <span class="brand-title">顳顎關節障礙衛教網</span>
+          <span class="brand-sub">輔大醫院 牙科部／口腔顎面外科</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="主導覽選單">
+        <a href="#sec-intro" class="nav-link">認識TMD</a>
+        <a href="#sec-check" class="nav-link">自我檢測</a>
+        <a href="#sec-exercise" class="nav-link">舒緩運動</a>
+        <a href="#sec-wellness" class="nav-link">日常保健</a>
+        <a href="#sec-treatment" class="nav-link">如何治療</a>
+        <a href="#sec-clinic" class="nav-link nav-link-alert">何時就醫</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="font-toggle-btn" class="btn-font-toggle" aria-pressed="false" title="切換文字大小">
+          <span aria-hidden="true">A+</span> <span id="font-toggle-label">放大字級</span>
+        </button>
+        <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="開啟導覽選單">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 手機版展開抽屜選單 -->
+    <div id="mobile-drawer" class="mobile-drawer" hidden>
+      <a href="#sec-intro" class="mobile-nav-link">1. 認識 TMD</a>
+      <a href="#sec-check" class="mobile-nav-link">2. 自我檢測</a>
+      <a href="#sec-exercise" class="mobile-nav-link">3. 舒緩運動</a>
+      <a href="#sec-wellness" class="mobile-nav-link">4. 日常保健</a>
+      <a href="#sec-treatment" class="mobile-nav-link">5. 如何治療</a>
+      <a href="#sec-clinic" class="mobile-nav-link mobile-nav-alert">6. 何時就醫（紅字警訊）</a>
+    </div>
+  </header>
+
+  <!-- 主視覺 Hero 區塊 -->
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="hero-pill">嘴巴張開卡卡、耳朵前面痠痛嗎？</span>
+        <h1>別過度恐慌！<br />認識<span class="highlight-teal">顳顎關節障礙（TMD）</span></h1>
+        <p class="hero-lead">
+          它的本質就像「腳踝扭傷」或「肌肉嚴重抽筋」，絕大多數都是<strong>良性、暫時性</strong>的問題。超過 <strong>80%～90%</strong> 的患者透過非手術保守治療與居家放鬆，在 <strong>4～8 週</strong>內就能大幅改善！
+        </p>
+        <div class="hero-cta-group">
+          <a href="#sec-check" class="btn btn-primary">開始 30 秒自我檢測</a>
+          <button type="button" id="hero-open-chat" class="btn btn-secondary">
+            👩‍⚕️ 問問衛教護理師
+          </button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card-frame">
+          <img src="assets/images/menu_tmd.png" alt="認識顳顎關節障礙插畫" />
+          <div class="hero-stat-badge">
+            <strong>80%～90%</strong>
+            <span>保守治療即可大幅改善</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- 單元 1：認識 TMD -->
+    <section id="sec-intro" class="edu-section section-cream">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-thumb">
+            <img src="assets/images/menu_tmd.png" alt="認識TMD圖示" />
+          </div>
+          <div>
+            <span class="section-tag">UNIT 01</span>
+            <h2>認識 TMD（顳顎關節障礙）</h2>
+            <p class="section-desc">了解關節構造與真正致病原因，破除「咬合不正或骨頭壞掉」的常見迷思。</p>
+          </div>
+        </div>
+
+        <div class="card-grid-2">
+          <article class="info-card">
+            <h3>📍 關節在哪裡？</h3>
+            <p>顳顎關節就在我們<strong>兩側耳朵的正前方</strong>，連接下巴與頭骨。中間有一塊纖維軟骨（關節盤）當作「避震墊」，讓我們說話、吃飯時能順暢開合。</p>
+          </article>
+
+          <article class="info-card">
+            <h3>😣 什麼是 TMD？</h3>
+            <p>簡單來說，就是關節周邊的<strong>「咀嚼肌肉抽筋緊繃」</strong>，或是中間的<strong>「避震軟骨移位、關節發炎」</strong>，進而引發痠痛、張口受限或關節彈響。</p>
+          </article>
+
+          <article class="info-card card-mint">
+            <h3>💡 先別太擔心！</h3>
+            <p>它的本質就像「腳踝扭傷」或「肌肉嚴重抽筋」，絕大多數都是<strong>良性、暫時性</strong>的問題，不會一直惡化，也<strong>與癌症等重大疾病無關</strong>。</p>
+          </article>
+
+          <article class="info-card card-peach">
+            <h3>🔍 常見原因有哪些？</h3>
+            <p>好發於 <strong>20～40 歲青壯年</strong>（女性約為男性的 2 倍）。現代醫學發現，<strong>牙齒咬合不正並非主因</strong>，真正的兇手通常是：</p>
+            <ul class="clean-list">
+              <li>生活壓力大、焦慮緊繃</li>
+              <li>白天不自覺緊咬牙關、夜間睡眠磨牙</li>
+              <li>愛吃硬物、韌性食物或常嚼口香糖</li>
+              <li>長期低頭滑手機、駝背等不良姿勢</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 單元 2：自我檢測 -->
+    <section id="sec-check" class="edu-section section-white">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-thumb">
+            <img src="assets/images/menu_self_check.jpg" alt="自我檢測圖示" />
+          </div>
+          <div>
+            <span class="section-tag">UNIT 02</span>
+            <h2>自我檢測：你的關節還好嗎？</h2>
+            <p class="section-desc">照著鏡子花 30 秒完成兩個基礎測試，並使用下方互動評估工具檢視建議處置。</p>
+          </div>
+        </div>
+
+        <div class="card-grid-2">
+          <article class="step-card">
+            <div class="step-num">第一步</div>
+            <h3>🖐️ 三指幅張口測試</h3>
+            <p>將<strong>「食指、中指、無名指」</strong>三根手指併攏，垂直放進上下門牙之間。</p>
+            <div class="callout-box callout-teal">
+              <strong>👉 正常標準：</strong>可以輕鬆放入 <strong>3 指幅</strong>。如果長期不到 2 指幅，或張開時會痛，就代表活動受限囉！
+            </div>
+          </article>
+
+          <article class="step-card">
+            <div class="step-num">第二步</div>
+            <h3>🪞 耳前觸診與鏡前觀察</h3>
+            <p>雙手食指輕放在兩側耳朵正前方，對著鏡子慢慢張嘴、閉嘴。</p>
+            <div class="callout-box callout-teal">
+              <strong>👉 觀察重點：</strong>感覺兩邊關節滑動是否對稱？下巴軌跡有沒有歪一邊（呈 S 型）？或是出現粗糙的骨頭摩擦聲？
+            </div>
+          </article>
+        </div>
+
+        <div class="notice-banner">
+          <strong>⚠️ 常見症狀與無痛喀喀聲小提醒：</strong>
+          除了耳前、太陽穴、臉頰或肩頸痠痛，有些人早上起床會覺得牙齒痠軟、耳朵悶塞或耳鳴。如果關節只有「喀喀聲」但<strong>完全不會痛、嘴巴也張得開</strong>，通常只是避震軟骨輕微滑動，先觀察與放鬆即可，不需要過度治療喔！
+        </div>
+
+        <!-- 互動式 30 秒自我檢測器 -->
+        <div class="interactive-panel" id="self-check-tool">
+          <div class="panel-header">
+            <h3>🩺 互動式 30 秒自我檢測分級表</h3>
+            <p>請依目前實際感受勾選以下 4 個問題，系統將即時提供衛教建議：</p>
+          </div>
+
+          <form id="triage-form" class="triage-form">
+            <div class="triage-q">
+              <p class="q-title">1. 三指幅張口測試結果為何？</p>
+              <div class="radio-group">
+                <label class="radio-pill"><input type="radio" name="q_open" value="normal" checked /> 可輕鬆放入 3 指幅且不痛</label>
+                <label class="radio-pill"><input type="radio" name="q_open" value="limited" /> 約 2～2.5 指幅，或張大時緊繃微痛</label>
+                <label class="radio-pill"><input type="radio" name="q_open" value="locked" /> 不到 2 指幅，或嘴巴突然「卡死」張不開／合不起來</label>
+              </div>
+            </div>
+
+            <div class="triage-q">
+              <p class="q-title">2. 關節聲音與疼痛狀況？</p>
+              <div class="radio-group">
+                <label class="radio-pill"><input type="radio" name="q_pain" value="none" checked /> 沒有痛，也沒有聲音</label>
+                <label class="radio-pill"><input type="radio" name="q_pain" value="click_only" /> 只有「喀喀聲」，完全不會痛</label>
+                <label class="radio-pill"><input type="radio" name="q_pain" value="ache" /> 耳前、臉頰或太陽穴有痠痛／晨起牙齒痠軟</label>
+              </div>
+            </div>
+
+            <div class="triage-q">
+              <p class="q-title">3. 疼痛或張口不適是否已持續超過 2 週且無好轉？</p>
+              <div class="radio-group">
+                <label class="radio-pill"><input type="radio" name="q_duration" value="no" checked /> 否（剛發生幾天或偶爾不適）</label>
+                <label class="radio-pill"><input type="radio" name="q_duration" value="yes" /> 是（持續超過 2 週未改善）</label>
+              </div>
+            </div>
+
+            <div class="triage-q">
+              <p class="q-title">4. 是否有「咬合突然對不上、臉型明顯不對稱」或「曾做過正顎／顏面手術後關節愈來愈痛」？</p>
+              <div class="radio-group">
+                <label class="radio-pill"><input type="radio" name="q_redflag" value="no" checked /> 否，皆無上述情況</label>
+                <label class="radio-pill"><input type="radio" name="q_redflag" value="yes" /> 是，符合其中一項</label>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">查看我的檢測結果與建議</button>
+          </form>
+
+          <div id="triage-result" class="triage-result" aria-live="polite" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 單元 3：居家舒緩運動 -->
+    <section id="sec-exercise" class="edu-section section-mint-bg">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-thumb">
+            <img src="assets/images/menu_exercise.jpg" alt="舒緩運動圖示" />
+          </div>
+          <div>
+            <span class="section-tag">UNIT 03</span>
+            <h2>居家舒緩運動（黃金 6×6 法則）</h2>
+            <p class="section-desc">每天撥出零碎時間做這 5 招，幫緊繃的下巴做 SPA！</p>
+          </div>
+        </div>
+
+        <div class="rule-banner">
+          <strong>📌 練習原則：</strong>每個動作重複 <strong>6 次</strong>、每天做 <strong>6 回</strong>（分散於全天各時段），過程中<strong>絕對不能引發更劇烈的疼痛</strong>。
+        </div>
+
+        <!-- 互動式 6x6 運動隨身計時與計數器 -->
+        <div class="interactive-panel timer-panel" id="exercise-timer-box">
+          <div class="panel-header">
+            <h3>⏱️ 6×6 舒緩運動隨身計時器</h3>
+            <p>選擇練習模式，跟著視覺節奏與提示音完成 5 秒抗力或 4 秒腹式呼吸：</p>
+          </div>
+
+          <div class="timer-modes" role="tablist" aria-label="計時模式選擇">
+            <button type="button" class="mode-btn active" data-mode="isometric">下巴抗力訓練（撐 5 秒）</button>
+            <button type="button" class="mode-btn" data-mode="breathing">腹式深呼吸（吸 4 秒 / 吐 4 秒）</button>
+          </div>
+
+          <div class="timer-stage">
+            <div class="timer-circle" id="timer-circle">
+              <span class="timer-phase" id="timer-phase">準備就緒</span>
+              <strong class="timer-seconds" id="timer-seconds">5</strong>
+              <span class="timer-unit">秒</span>
+            </div>
+
+            <div class="timer-controls">
+              <div class="timer-btn-row">
+                <button type="button" id="timer-start-btn" class="btn btn-primary">▶ 開始計時</button>
+                <button type="button" id="timer-reset-btn" class="btn btn-outline">↺ 重設</button>
+              </div>
+
+              <div class="rep-tracker">
+                <div class="tracker-row">
+                  <span>本回次數（目標 6 次）：</span>
+                  <div class="dots-row" id="rep-dots" aria-label="本回完成次數">
+                    <button type="button" class="dot-btn" data-rep="1">1</button>
+                    <button type="button" class="dot-btn" data-rep="2">2</button>
+                    <button type="button" class="dot-btn" data-rep="3">3</button>
+                    <button type="button" class="dot-btn" data-rep="4">4</button>
+                    <button type="button" class="dot-btn" data-rep="5">5</button>
+                    <button type="button" class="dot-btn" data-rep="6">6</button>
+                  </div>
+                </div>
+                <div class="tracker-row">
+                  <span>今日回合（目標 6 回）：</span>
+                  <div class="dots-row" id="set-dots" aria-label="今日完成回合">
+                    <button type="button" class="dot-btn set-dot" data-set="1">1</button>
+                    <button type="button" class="dot-btn set-dot" data-set="2">2</button>
+                    <button type="button" class="dot-btn set-dot" data-set="3">3</button>
+                    <button type="button" class="dot-btn set-dot" data-set="4">4</button>
+                    <button type="button" class="dot-btn set-dot" data-set="5">5</button>
+                    <button type="button" class="dot-btn set-dot" data-set="6">6</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 五大動作步驟卡片 -->
+        <div class="exercise-list">
+          <article class="ex-card">
+            <div class="ex-badge">1</div>
+            <div class="ex-body">
+              <h3>👅 舌頂上顎放鬆位（基礎必學）</h3>
+              <p>嘴唇輕閉，上下牙齒保持<strong>「微開不碰觸」（約 1～2 mm 縫隙）</strong>，把舌尖輕輕頂在上門牙後方的上顎處。這才是下巴最放鬆的休息姿勢！（正常人只有吞嚥、咀嚼瞬間牙齒才會碰在一起喔！）</p>
+            </div>
+          </article>
+
+          <article class="ex-card">
+            <div class="ex-badge">2</div>
+            <div class="ex-body">
+              <h3>🐠 金魚運動（受控張口）</h3>
+              <p>維持「舌尖頂上顎」不離開，雙手食指輕按耳前關節，看著鏡子慢慢垂直張開嘴巴，確保下巴<strong>直上直下、不左右歪斜</strong>。</p>
+            </div>
+          </article>
+
+          <article class="ex-card">
+            <div class="ex-badge">3</div>
+            <div class="ex-body">
+              <h3>✋ 下巴抗力訓練（等長穩定）</h3>
+              <p>牙齒微開、舌頂上顎，用手輕推下巴，下巴用力撐住<strong>「保持正中不動」各 5 秒</strong>：</p>
+              <ul class="clean-list">
+                <li>手放左臉頰往右推（撐 5 秒）</li>
+                <li>手放右臉頰往左推（撐 5 秒）</li>
+                <li>手托下巴下方向上推（撐 5 秒）</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="ex-card">
+            <div class="ex-badge">4</div>
+            <div class="ex-body">
+              <h3>🐢 縮下巴與肩胛放鬆</h3>
+              <p>背部挺直、肩膀放鬆下沉，水平向後平移收回下巴（擠出雙下巴，切勿低頭或仰頭），同時將兩側肩胛骨往後夾緊下壓，維持 <strong>5 秒</strong>，改善低頭族姿勢。</p>
+            </div>
+          </article>
+
+          <article class="ex-card">
+            <div class="ex-badge">5</div>
+            <div class="ex-body">
+              <h3>🌬️ 腹式深呼吸</h3>
+              <p>一手放胸口、一手放腹部，用鼻子慢慢吸氣 <strong>4 秒</strong>（感覺肚子鼓起，胸口不動），再用嘴巴慢慢吐氣 <strong>4 秒</strong>，連續 10 次，幫全身與自律神經釋放壓力。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 單元 4：日常保健 -->
+    <section id="sec-wellness" class="edu-section section-cream">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-thumb">
+            <img src="assets/images/menu_wellness.jpg" alt="日常保健圖示" />
+          </div>
+          <div>
+            <span class="section-tag">UNIT 04</span>
+            <h2>日常保健這樣做</h2>
+            <p class="section-desc">想要關節好得快，日常習慣的調整往往比吃藥更重要。</p>
+          </div>
+        </div>
+
+        <div class="card-grid-2">
+          <article class="info-card">
+            <h3>🔥 聰明敷對溫度</h3>
+            <div class="temp-compare">
+              <div class="temp-box temp-warm">
+                <strong>熱敷（最常用）</strong>
+                <p>適合平常<strong>肌肉僵硬痠痛</strong>。用溫熱毛巾敷在臉頰與耳前 <strong>10～20 分鐘</strong>，每天 3～4 次。</p>
+              </div>
+              <div class="temp-box temp-cold">
+                <strong>冰敷（僅限急性期）</strong>
+                <p>僅限<strong>剛扭傷、急性劇烈紅腫熱痛</strong>時使用（薄毛巾包覆冰袋，每次不超過 <strong>5～20 分鐘</strong>）。</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="info-card">
+            <h3>🍲 急性期溫柔飲食</h3>
+            <p>痛的時候先吃粥、蒸蛋、豆腐、馬鈴薯泥等軟質食物，食物切小塊，用後方大臼齒<strong>兩邊輪流或對稱平均咀嚼</strong>，避免單邊咀嚼或用前牙撕咬。</p>
+            <div class="callout-box callout-amber">
+              <strong>💡 重要提醒：</strong>症狀好轉後 <strong>2～4 週</strong>要慢慢恢復正常飲食！一直吃太軟反而會讓咀嚼肌廢用性退化喔！
+            </div>
+          </article>
+
+          <article class="info-card">
+            <h3>🚫 戒掉傷關節壞習慣</h3>
+            <ul class="clean-list">
+              <li>不要嚼口香糖、啃骨頭、咬堅果硬物</li>
+              <li>戒除咬指甲、咬筆桿或用牙齒開包裝</li>
+              <li>打哈欠時，記得<strong>用手掌托住下巴</strong>，避免嘴巴張太大脫臼</li>
+              <li>避免用肩膀與脖子夾著講電話</li>
+            </ul>
+          </article>
+
+          <article class="info-card card-peach">
+            <h3>🔴 紅點視覺提醒法</h3>
+            <p>在手機殼或電腦螢幕角落貼一張<strong>「紅色小圓點貼紙」</strong>，每次視線看到紅點就提醒自己：</p>
+            <div class="red-dot-demo">
+              <span class="red-dot-circle" aria-hidden="true"></span>
+              <span>「牙齒分開、舌頂上顎、下巴放鬆！」</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 單元 5：如何治療 -->
+    <section id="sec-treatment" class="edu-section section-white">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-thumb">
+            <img src="assets/images/menu_treatment.jpg" alt="如何治療圖示" />
+          </div>
+          <div>
+            <span class="section-tag">UNIT 05</span>
+            <h2>如何治療？需要開刀嗎？</h2>
+            <p class="section-desc">超過 80%～90% 的患者透過非手術保守治療在 4～8 週內就能大幅改善，手術絕非首選！</p>
+          </div>
+        </div>
+
+        <div class="card-grid-3">
+          <article class="info-card card-mint">
+            <h3>🛡️ 咬合板治療（夜間防護罩）</h3>
+            <p>由牙醫師量身訂做，晚上睡覺時配戴，可隔開上下牙齒、分散咬合壓力，讓緊繃整天的咀嚼肌徹底休息。</p>
+            <div class="callout-box callout-white">
+              <strong>🧼 正確清潔秘訣：</strong><br />
+              每天起床用牙刷沾<strong>「冷水＋液態肥皂」</strong>輕刷即可！<br />
+              ❌ <strong>千萬別用熱水</strong>（會變形不合）<br />
+              ❌ <strong>別用一般牙膏</strong>（研磨劑會刮傷表面滋生細菌）<br />
+              ❌ <strong>勿用衛生紙包覆</strong>（極易被誤丟）
+            </div>
+          </article>
+
+          <article class="info-card">
+            <h3>💊 藥物與物理治療</h3>
+            <p><strong>藥物輔助：</strong>急性期醫師會開立消炎止痛藥或肌肉鬆弛劑緩解不適；慢性神經敏化疼痛則可能搭配低劑量神經調節藥物。</p>
+            <p><strong>物理與局部治療：</strong>包含深層超音波、經皮神經電刺激（TENS）或局部激痛點治療；嚴重緊咬導致嚼肌肥厚者，也可由專科醫師評估施打肉毒桿菌素放鬆肌肉。</p>
+          </article>
+
+          <article class="info-card">
+            <h3>🏥 進階微創與手術</h3>
+            <p>只有極少數<strong>保守治療 3～6 個月無效</strong>，或關節盤不可復性卡死、結構嚴重沾黏退化的患者，才需要由口腔顎面外科專科醫師依階梯評估：</p>
+            <ul class="clean-list">
+              <li>關節腔沖洗術（Arthrocentesis）</li>
+              <li>顳顎關節鏡微創手術</li>
+              <li>開放性關節修整或人工關節重建</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 單元 6：何時就醫（紅字警訊） -->
+    <section id="sec-clinic" class="edu-section section-alert-bg">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-thumb">
+            <img src="assets/images/menu_clinic.jpg" alt="何時就醫圖示" />
+          </div>
+          <div>
+            <span class="section-tag tag-alert">UNIT 06｜紅字警訊</span>
+            <h2>何時該立刻就醫？</h2>
+            <p class="section-desc">如果出現以下「紅字警訊」，請不要再自行觀察，建議盡快掛號<strong>「口腔顎面外科」</strong>或<strong>「顳顎關節專科」</strong>詳細檢查。</p>
+          </div>
+        </div>
+
+        <div class="red-flag-box">
+          <ul class="red-flag-list">
+            <li>
+              <span class="flag-icon" aria-hidden="true">🚨</span>
+              <div>
+                <strong>疼痛或張口不適持續超過 2 週</strong>
+                <p>經過休息與熱敷後，完全沒有好轉跡象。</p>
+              </div>
+            </li>
+            <li>
+              <span class="flag-icon" aria-hidden="true">🚨</span>
+              <div>
+                <strong>嘴巴突然「卡死」</strong>
+                <p>突然張不開（張口度小於 2 指幅），或是張大後合不起來。</p>
+              </div>
+            </li>
+            <li>
+              <span class="flag-icon" aria-hidden="true">🚨</span>
+              <div>
+                <strong>咬合突然改變或顏面不對稱</strong>
+                <p>覺得上下牙齒完全對不上、咬東西浮浮的，或臉型出現明顯左右不對稱。</p>
+              </div>
+            </li>
+            <li>
+              <span class="flag-icon" aria-hidden="true">🚨</span>
+              <div>
+                <strong>手術後出現進行性關節不適</strong>
+                <p>曾經做過正顎手術、顏面骨折修復或削骨手術後，出現越來越痛的關節症狀。</p>
+              </div>
+            </li>
+          </ul>
+
+          <div class="clinic-cta-card">
+            <h3>天主教輔仁大學附設醫院｜口腔顎面外科門診</h3>
+            <p>若符合上述任一警訊，請由專業口腔顎面外科醫師為您進行理學與影像（環景 X 光／CBCT／MRI）完整評估。</p>
+            <a
+              href="https://www.hospital.fju.edu.tw/OPDSchedule?SelectID=OS%20%20#cond"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-alert btn-lg"
+            >
+              📅 立即前往輔大醫院網路掛號（口腔顎面外科）
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 頁尾 Copyright 與免責聲明 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-info">
+        <p class="footer-org">天主教輔仁大學附設醫院｜牙科部・口腔顎面外科</p>
+        <p class="footer-disclaimer">
+          本網頁內容與線上衛教機器人僅供民眾健康教育與自我照護參考，不能取代醫師親自診斷與醫療處置。若症狀持續或出現紅字警訊，請務必就醫評估。
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.hospital.fju.edu.tw/OPDSchedule?SelectID=OS%20%20#cond" target="_blank" rel="noopener noreferrer">口腔顎面外科網路掛號</a>
+        <a href="#top">回到頂部 ↑</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 天主教輔仁大學附設醫院 牙科部／口腔顎面外科 衛教資訊網 All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 手機版底部快速導覽列 -->
+  <nav class="mobile-bottom-bar" aria-label="手機快速導覽">
+    <a href="#sec-check">🩺 自我檢測</a>
+    <a href="#sec-exercise">⏱️ 6×6運動</a>
+    <a href="#sec-clinic" class="bottom-alert">🚨 網路掛號</a>
+  </nav>
+
+  <!-- 右下角懸浮式衛教護理師機器人 -->
+  <div class="chatbot-wrapper" id="chatbot-wrapper">
+    <!-- 懸浮提示氣泡 -->
+    <div class="chatbot-tooltip" id="chatbot-tooltip">
+      <span>有下巴痠痛或咬合板疑問嗎？問問護理師 👩‍⚕️</span>
+      <button type="button" id="close-tooltip-btn" aria-label="關閉提示">×</button>
+    </div>
+
+    <!-- 展開的對話視窗 -->
+    <section
+      class="chatbot-window"
+      id="chatbot-window"
+      aria-label="牙科衛教護理師線上諮詢"
+      hidden
+    >
+      <header class="chat-header">
+        <div class="chat-agent-info">
+          <div class="nurse-avatar" aria-hidden="true">👩‍⚕️</div>
+          <div>
+            <h3>牙科衛教護理師・小晴</h3>
+            <span class="chat-status"><i class="status-dot"></i> 溫暖陪伴・迷思把關</span>
+          </div>
+        </div>
+        <div class="chat-header-btns">
+          <button type="button" id="chat-clear-btn" class="chat-icon-btn" title="清除對話紀錄" aria-label="清除對話紀錄">🗑️</button>
+          <button type="button" id="chat-close-btn" class="chat-icon-btn" title="縮小視窗" aria-label="縮小對話視窗">✕</button>
+        </div>
+      </header>
+
+      <div class="chat-messages" id="chat-messages" role="log" aria-live="polite"></div>
+
+      <!-- 快捷提問按鈕區 -->
+      <div class="chat-quick-replies" id="chat-quick-replies" aria-label="常見問題快捷鍵">
+        <button type="button" class="chip-btn" data-q="嘴巴張開有喀喀聲，是不是骨頭壞掉要開刀？">嘴巴喀喀響要開刀嗎？</button>
+        <button type="button" class="chip-btn" data-q="我用牙膏刷咬合板還用熱水燙過消毒，這樣可以嗎？">咬合板怎麼清潔？</button>
+        <button type="button" class="chip-btn" data-q="現在耳朵前面好痛，應該熱敷還是冰敷？">要熱敷還是冰敷？</button>
+        <button type="button" class="chip-btn" data-q="嘴巴突然卡死張不開已經好幾天了怎麼辦？">嘴巴卡死張不開怎麼辦？</button>
+      </div>
+
+      <form class="chat-input-form" id="chat-form">
+        <input
+          type="text"
+          id="chat-input"
+          placeholder="輸入您的問題（例如：一直吃軟食好嗎？）"
+          autocomplete="off"
+          required
+        />
+        <button type="submit" id="chat-send-btn" class="chat-send-btn" aria-label="傳送訊息">傳送</button>
+      </form>
+    </section>
+
+    <!-- 懸浮觸發圓鈕 -->
+    <button
+      type="button"
+      class="chatbot-fab"
+      id="chatbot-fab"
+      aria-expanded="false"
+      aria-controls="chatbot-window"
+      aria-label="開啟衛教護理師機器人"
+    >
+      <span class="fab-icon" aria-hidden="true">👩‍⚕️</span>
+      <span class="fab-label">衛教護理師</span>
+    </button>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
