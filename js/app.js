@@ -10,7 +10,7 @@
 
 const CONFIG = {
   // ★ 請在部署 Google Apps Script 網頁應用程式後，將取得的網址貼在此處：
-  GAS_WEBAPP_URL: "YOUR_GAS_WEBAPP_URL_HERE",
+  GAS_WEBAPP_URL: "https://script.google.com/macros/s/AKfycbyHYxviU6T5W6tBvKJ8Rw0KDmq-QprNH1GD5Alpdal6c6imorkJIF4mfyvaIgQThLeu/exec",
   CLINIC_BOOKING_URL: "https://www.hospital.fju.edu.tw/OPDSchedule?SelectID=OS%20%20#cond",
   MAX_HISTORY_TURNS: 6
 };
