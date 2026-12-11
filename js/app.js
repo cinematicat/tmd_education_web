@@ -252,4 +252,226 @@ function initExerciseTimer() {
       clearInterval(timerId);
       timerId = null;
       isRunning = false;
-      startBtn.textContent = "▶
+      startBtn.textContent = "▶ 繼續計時";
+      circle.classList.remove("running", "inhale", "exhale");
+      return;
+    }
+
+    isRunning = true;
+    startBtn.textContent = "⏸ 暫停";
+    playSoftBeep(540, 0.12);
+
+    if (mode === "isometric") {
+      phaseEl.textContent = "穩定撐住！";
+      circle.classList.add("running");
+      timerId = setInterval(() => {
+        remaining -= 1;
+        if (remaining > 0) {
+          secondsEl.textContent = String(remaining);
+        } else {
+          playSoftBeep(760, 0.25);
+          markNextRepDone();
+          resetDisplay();
+          phaseEl.textContent = "完成 1 次！";
+        }
+      }, 1000);
+    } else {
+      breathPhase = "inhale";
+      remaining = 4;
+      phaseEl.textContent = "鼻子慢吸氣";
+      secondsEl.textContent = "4";
+      circle.classList.add("inhale");
+
+      timerId = setInterval(() => {
+        remaining -= 1;
+        if (remaining > 0) {
+          secondsEl.textContent = String(remaining);
+        } else if (breathPhase === "inhale") {
+          breathPhase = "exhale";
+          remaining = 4;
+          phaseEl.textContent = "嘴巴慢吐氣";
+          secondsEl.textContent = "4";
+          circle.classList.remove("inhale");
+          circle.classList.add("exhale");
+          playSoftBeep(440, 0.15);
+        } else {
+          playSoftBeep(660, 0.25);
+          markNextRepDone();
+          resetDisplay();
+          phaseEl.textContent = "完成 1 循環！";
+        }
+      }, 1000);
+    }
+  });
+
+  resetBtn.addEventListener("click", () => {
+    resetDisplay();
+    repDots.forEach((b) => b.classList.remove("done"));
+  });
+}
+
+/* ==========================================================================
+   5. 右下角懸浮式衛教護理師機器人
+   ========================================================================== */
+function initChatbot() {
+  const fab = document.getElementById("chatbot-fab");
+  const heroOpenBtn = document.getElementById("hero-open-chat");
+  const win = document.getElementById("chatbot-window");
+  const closeBtn = document.getElementById("chat-close-btn");
+  const clearBtn = document.getElementById("chat-clear-btn");
+  const tooltip = document.getElementById("chatbot-tooltip");
+  const closeTooltipBtn = document.getElementById("close-tooltip-btn");
+  const messagesEl = document.getElementById("chat-messages");
+  const form = document.getElementById("chat-form");
+  const input = document.getElementById("chat-input");
+  const sendBtn = document.getElementById("chat-send-btn");
+  const chips = document.querySelectorAll(".chip-btn");
+
+  if (!fab || !win || !form) return;
+
+  let history = [];
+  let isBusy = false;
+
+  const WELCOME_MSG =
+    "您好！我是天主教輔仁大學附設醫院牙科部的衛教護理師 👩‍⚕️\n有任何關於「下巴痠痛、關節喀喀聲、舒緩運動或咬合板保養」的疑問，都可以直接問我喔！如果聽到網路上不確定的說法，我也會幫您把關指正～";
+
+  function openChat() {
+    win.hidden = false;
+    fab.setAttribute("aria-expanded", "true");
+    if (tooltip) tooltip.hidden = true;
+    input.focus();
+  }
+
+  function closeChat() {
+    win.hidden = true;
+    fab.setAttribute("aria-expanded", "false");
+  }
+
+  fab.addEventListener("click", () => {
+    if (win.hidden) openChat();
+    else closeChat();
+  });
+
+  if (heroOpenBtn) {
+    heroOpenBtn.addEventListener("click", openChat);
+  }
+
+  closeBtn.addEventListener("click", closeChat);
+
+  if (closeTooltipBtn && tooltip) {
+    closeTooltipBtn.addEventListener("click", () => {
+      tooltip.hidden = true;
+    });
+  }
+
+  function appendMessage(role, text, redFlag = false) {
+    const row = document.createElement("div");
+    row.className = `msg-row ${role}`;
+
+    const bubble = document.createElement("div");
+    bubble.className = "msg-bubble";
+    bubble.innerHTML = escapeHtml(text).replace(/\n/g, "<br />");
+    row.appendChild(bubble);
+
+    if (role === "bot" && redFlag) {
+      const alertCard = document.createElement("div");
+      alertCard.className = "chat-alert-card";
+      alertCard.innerHTML = `
+        <strong>🚨 護理師提醒：符合就醫紅字警訊</strong>
+        <div>建議盡快由口腔顎面外科專科醫師進行詳細檢查與評估。</div>
+        <a href="${CONFIG.CLINIC_BOOKING_URL}" target="_blank" rel="noopener noreferrer">
+          📅 立即預約輔大醫院口腔顎面外科門診
+        </a>
+      `;
+      row.appendChild(alertCard);
+    }
+
+    messagesEl.appendChild(row);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+    return row;
+  }
+
+  function renderInitialWelcome() {
+    messagesEl.innerHTML = "";
+    history = [];
+    appendMessage("bot", WELCOME_MSG, false);
+  }
+
+  renderInitialWelcome();
+
+  clearBtn.addEventListener("click", () => {
+    renderInitialWelcome();
+  });
+
+  chips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const q = chip.dataset.q;
+      if (q) handleSend(q);
+    });
+  });
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text || isBusy) return;
+    input.value = "";
+    handleSend(text);
+  });
+
+  async function handleSend(userText) {
+    if (isBusy) return;
+    isBusy = true;
+    sendBtn.disabled = true;
+
+    appendMessage("user", userText);
+    const loadingRow = appendMessage("bot", "衛教護理師正在查閱臨床衛教指引中…");
+
+    try {
+      const response = await fetch(CONFIG.GAS_WEBAPP_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify({
+          message: userText,
+          history: history.slice(-CONFIG.MAX_HISTORY_TURNS * 2)
+        })
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+      const result = await response.json();
+
+      loadingRow.remove();
+      const replyText = result.reply || "不好意思，剛才系統有點忙碌，請您再說一次您的問題喔！";
+      const isRedFlag = Boolean(result.redFlag);
+
+      appendMessage("bot", replyText, isRedFlag);
+
+      history.push({ role: "user", text: userText });
+      history.push({ role: "model", text: replyText });
+    } catch (err) {
+      loadingRow.remove();
+      appendMessage(
+        "bot",
+        "哎呀，目前網路連線似乎有點不穩定，暫時無法連上雲端諮詢服務。如果您的下巴有劇烈疼痛、卡死或超過 2 週未好轉，請直接點選下方按鈕預約門診檢查喔！",
+        true
+      );
+      console.error("Chatbot error:", err);
+    } finally {
+      isBusy = false;
+      sendBtn.disabled = false;
+      input.focus();
+    }
+  }
+}
+
+function escapeHtml(str) {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
